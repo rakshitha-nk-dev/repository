@@ -1,0 +1,18 @@
+pipeline{
+agent any
+environment{
+REGISTRY="localhost:5000"
+IMAGE_NAME="anil-demo-app"
+PYTHON ="c:\\Users\\STUDENT\\AppData\\Local\\Programs\\python313\\python.exe"
+}
+stages{
+stage('1.checkout code'){
+checkout scm
+}
+}
+stage('2.Applications Build & Test'){
+steps{
+bat 'python -m py_compile app.py'
+}
+}
+
